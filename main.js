@@ -1,7 +1,7 @@
 import './style.css';
 import './particles.js';
 import './chat.js';
-import { initPointerFx, countUpIn, initProjectStats, initRotator, initPlaces, initHubMap, initPalette, initCopy, initMagnetic, initStopLinks } from './fx.js';
+import { initPointerFx, countUpIn, initProjectStats, initRotator, initPlaces, initHubMap, initPPM, initPalette, initCopy, initMagnetic, initStopLinks } from './fx.js';
 
 // ===== Scroll-reveal =====
 const revealEls = document.querySelectorAll('.reveal');
@@ -120,6 +120,7 @@ initProjectStats();
 initRotator();
 initPlaces();
 initHubMap();
+initPPM();
 initCopy();
 initMagnetic();
 initStopLinks();

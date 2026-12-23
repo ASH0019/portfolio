@@ -50,7 +50,7 @@
       <div class="hero-text">
         <p class="hero-open"><span class="pulse"></span>Available now · No sponsorship required</p>
         <h1><span class="l">Messy data in.</span> <span class="l"><em>Decisions out.</em></span></h1>
-        <p class="hero-lede">I'm Ashar, an MS Business Analytics student at UMass Amherst (4.0 GPA). This fall I worked with <strong>Fidelity Labs</strong> on private fund classification and, with my team, built a drone-hub model that <strong>reaches 57.7% of Massachusetts residents</strong>. Before grad school I secured six awarded grant projects at Aga Khan University.</p>
+        <p class="hero-lede">I'm Ashar, an MS Business Analytics student at UMass Amherst (4.0 GPA). This fall I worked with <strong>Fidelity Labs</strong> on private fund data, turning 20 offering documents into one comparable dashboard, and with my team built a drone-hub model that <strong>reaches 57.7% of Massachusetts residents</strong>. Before grad school I secured six awarded grant projects at Aga Khan University.</p>
         <p class="hero-roles">Looking for roles in <span class="rot" data-rotator>analytics, operations, growth, strategy and AI</span></p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary" data-magnetic>See my work <span aria-hidden="true">→</span></a>
@@ -89,12 +89,38 @@
     <div class="sec-head">
       <p class="eyebrow">Work</p>
       <h2>Work that ends in <em>a decision</em>.</h2>
-      <p class="section-intro">Seven projects, each told the same way: the problem, what I did, and what changed. Pick a tool under Toolkit to filter them.</p>
+      <p class="section-intro">Eight projects, each told the same way: the problem, what I did, and what changed. Pick a tool under Toolkit to filter them.</p>
     </div>
     <p class="filter-note" data-filter-note hidden><span>Showing projects that use <b data-filter-name></b></span><button type="button" data-filter-clear>Clear filter</button></p>
     <div class="proj-grid stagger">
-      <article class="proj-card span-7" data-tools="excel">
+      <article class="proj-card feature" data-tools="python excel genai">
         <span class="proj-index">01</span>
+        <span class="pc-metric"><strong>20</strong> PPMs read, 44 fields each</span>
+        <div class="proj-body">
+          <p class="proj-tag">Client project · Fidelity Labs · Python · LLM · Excel</p>
+          <h3>Private Placement Intelligence Platform</h3>
+          <dl class="pai">
+            <div><dt>Problem</dt><dd>Private placement memoranda are long, unstructured and inconsistent, so investors and advisors can't compare private offerings or sort them into asset classes.</dd></div>
+            <div><dt>Action</dt><dd>With my team, designed a structured LLM prompt that pulls 44 fields from each PPM, built a Python classifier with 71 weighted keyword rules, and put it all in an interactive Excel dashboard. If a PPM is silent, the field says "Not stated" instead of a guess.</dd></div>
+            <div class="pai-impact"><dt>Impact</dt><dd>20 offerings sorted into private equity (8), real assets (6), credit (4) and other (2). 13 are clear calls and 7 are flagged for review. The dashboard also shows that only 69% of the data cells are actually disclosed.</dd></div>
+          </dl>
+          <a href="#ppm" class="proj-link">Explore the findings <span class="ar">→</span></a>
+        </div>
+        <div class="proj-visual fl-visual">
+          <ol class="fl-flow" aria-label="Three stage workflow">
+            <li><span class="fl-n">1</span><div><strong>Extract</strong><small>44 fields per PPM from a structured LLM prompt, checked by scripts and manual review</small></div></li>
+            <li><span class="fl-n">2</span><div><strong>Classify</strong><small>71 weighted keyword rules in Python, with hybrids and weak calls flagged</small></div></li>
+            <li><span class="fl-n">3</span><div><strong>Compare</strong><small>An interactive Excel dashboard across classes, terms, risks and disclosure gaps</small></div></li>
+          </ol>
+          <div class="proj-stats">
+            <div><strong>20</strong><span>PPMs analyzed</span></div>
+            <div><strong>44</strong><span>fields extracted from each</span></div>
+            <div><strong>71</strong><span>scoring rules in the classifier</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="proj-card span-7" data-tools="excel">
+        <span class="proj-index">02</span>
         <span class="pc-metric"><strong>57.7%</strong> of MA residents reached</span>
       <div class="proj-visual">
         <div class="proj-map"><svg class="pm-svg" viewBox="0 0 640 300" aria-hidden="true" focusable="false"><path class="pm-state" d="M505.5,278.7L511.7,282.1L525.2,281L533.5,278.2L538.8,267.6L546.7,283L546.4,287.5L541.8,290L526.3,289.9L507,281.4ZM433.2,272.6L441.5,272.5L450.2,259L462.5,249.9L467.7,252L471.1,262.3L478.2,266.2L482.7,260.2L482.5,272.7L463.4,272.9L449,274.5L440.7,281.6ZM126.4,30.5L226.7,36.5L316,40.9L372.6,42.7L377,35.9L386.5,35.7L385.9,26.7L392.6,21.4L401.2,23.9L405.1,14.8L421.1,10L427.9,14.3L431.4,12.3L432.5,22.8L436.8,42.7L448.1,49.4L453.4,43.1L459.8,48L452.8,61.3L442.5,62.5L425.4,67.8L430.9,75.1L422.9,82.5L419.7,81.3L417.6,89.9L415.7,83.9L410.8,91.8L415.9,102.6L410,101.2L407.8,105.3L411.4,109.1L409.2,113.1L415.6,115.1L418.2,109.7L424.6,108.5L428.8,115.3L439.7,119.3L445.3,125.4L446.3,132.1L456.1,145.7L455.8,153L452.7,158.8L447.2,159.7L448.6,163.2L458.4,170.5L463.8,169.3L467.6,172.7L471.5,184.9L469.3,192.3L475.4,199.3L486.2,204.3L501.9,205.7L506.1,209L514.7,202.2L523.4,200.8L535.7,195.6L538.3,191.8L537.5,180.2L534.5,171.3L528.7,176L528.3,161.7L525.7,153.7L518.8,148.8L514.7,150L512.5,155.8L507.3,147.2L513.2,145.5L522.8,147.8L533.6,156.1L542.4,174L547.1,191.4L548.6,211.6L542.3,230.9L541.6,237.4L538.3,236.2L543.3,219.5L540,216.2L528,217.3L508.3,223.7L494.4,222.9L491.3,227.1L483.4,228.3L476.7,237.6L461.4,239.4L445.8,249.4L438.5,256.5L428.8,260.8L418.1,263.2L420.9,259.3L437.1,254L444.4,246.9L455.4,239.5L457.6,233.5L456.4,216.2L459.1,210.1L447,206.5L447.1,215.2L443.9,213.2L442.2,220.6L435.7,220.3L436.7,225L422.4,226.8L419.2,234.1L420.2,240.6L417.5,244.9L405.9,248.4L400.3,246L395.7,248.1L394.1,220.1L385.8,217.5L382,211.5L377.4,204.4L368.6,199.5L366.3,191.3L367.2,179.3L361.7,180.2L361.6,158.5L308.6,160.4L308.1,157.7L215.8,154.5L205.7,154.9L186.5,153.6L185,159.3L178.6,160L179.2,153.4L154.5,152.2L100.7,148.3L93.9,148.2L91.4,141.9L109.1,84.5Z"/><circle class="pm-ring" cx="391.9" cy="94.6" r="21" style="--i:0"/><circle class="pm-dot p1" cx="391.9" cy="94.6" r="4.6"/><circle class="pm-ring" cx="417.5" cy="134.7" r="21" style="--i:1"/><circle class="pm-dot p2" cx="417.5" cy="134.7" r="4.6"/><circle class="pm-ring" cx="318.8" cy="113.8" r="21" style="--i:2"/><circle class="pm-dot p1" cx="318.8" cy="113.8" r="4.6"/><circle class="pm-ring" cx="202.2" cy="122.5" r="21" style="--i:3"/><circle class="pm-dot p1" cx="202.2" cy="122.5" r="4.6"/><circle class="pm-ring" cx="422.1" cy="72.4" r="21" style="--i:4"/><circle class="pm-dot p2" cx="422.1" cy="72.4" r="4.6"/><circle class="pm-ring" cx="387.6" cy="68.2" r="21" style="--i:5"/><circle class="pm-dot p3" cx="387.6" cy="68.2" r="4.6"/><circle class="pm-ring" cx="394.2" cy="42.0" r="21" style="--i:6"/><circle class="pm-dot p2" cx="394.2" cy="42.0" r="4.6"/><circle class="pm-ring" cx="384.7" cy="128.4" r="21" style="--i:7"/><circle class="pm-dot p3" cx="384.7" cy="128.4" r="4.6"/><circle class="pm-ring" cx="354.4" cy="62.8" r="21" style="--i:8"/><circle class="pm-dot p3" cx="354.4" cy="62.8" r="4.6"/></svg></div>
@@ -116,7 +142,7 @@
       </div>
       </article>
       <article class="proj-card span-5" data-tools="genai">
-        <span class="proj-index">02</span>
+        <span class="proj-index">03</span>
         <span class="pc-metric"><strong>5 hotels</strong>, 1 recommended rate</span>
       <div class="proj-image">
         <img src="/images/rate-radar.png" alt="Rate Radar, the GenAI hotel pricing tool, showing a recommended rate of $164 for Saturday Dec 19 next to a radar of nearby hotel rates" loading="lazy">
@@ -133,7 +159,7 @@
       </div>
       </article>
       <article class="proj-card" data-tools="excel vba">
-        <span class="proj-index">03</span>
+        <span class="proj-index">04</span>
         <span class="pc-metric"><strong>15+</strong> cities compared</span>
       <div class="proj-image">
         <img src="/images/city-dashboard.png" alt="City Comparison Dashboard" loading="lazy">
@@ -150,7 +176,7 @@
       </div>
       </article>
       <article class="proj-card" data-tools="python">
-        <span class="proj-index">04</span>
+        <span class="proj-index">05</span>
         <span class="pc-metric"><strong>R² 0.767</strong> across 4 waves</span>
       <div class="proj-image">
         <img src="/images/covid-analysis.png" alt="COVID-19 Analysis" loading="lazy">
@@ -167,7 +193,7 @@
       </div>
       </article>
       <article class="proj-card" data-tools="python">
-        <span class="proj-index">05</span>
+        <span class="proj-index">06</span>
         <span class="pc-metric"><strong>2x</strong> stronger peer link</span>
       <div class="proj-image">
         <img src="/images/equity-analysis.png" alt="Equity Analysis" loading="lazy">
@@ -184,7 +210,7 @@
       </div>
       </article>
       <article class="proj-card span-6" data-tools="python powerbi">
-        <span class="proj-index">06</span>
+        <span class="proj-index">07</span>
         <span class="pc-metric"><strong>4 segments</strong> from 5,408 customers</span>
       <div class="proj-image">
         <img src="/images/customer-segmentation.png" alt="Dastgyr customer segmentation dashboard" loading="lazy">
@@ -201,7 +227,7 @@
       </div>
       </article>
       <article class="proj-card span-6" data-tools="sql powerbi">
-        <span class="proj-index">07</span>
+        <span class="proj-index">08</span>
         <span class="pc-metric"><strong>4 workflows</strong>, 1 data model</span>
       <div class="proj-image">
         <img src="/images/hotel-system.png" alt="Hotel Management System" loading="lazy">
@@ -217,6 +243,81 @@
         <a href="/pdfs/hotel-system.pdf" class="proj-link" target="_blank" rel="noopener">View Project <span class="ar">→</span></a>
       </div>
       </article>
+    </div>
+  </section>
+
+  <section id="ppm" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Case study</p>
+      <h2>Twenty PPMs, <em>one comparable view</em>.</h2>
+      <p class="section-intro">From my team's practicum with Fidelity Labs. Each private placement memorandum is written its own way, so we pulled 44 fields from 20 of them into one dataset and built a dashboard on top. Click through what it shows.</p>
+    </div>
+    <div class="pp" data-ppm>
+      <div class="pp-tabs" role="tablist" aria-label="Fidelity Labs findings">
+        <button class="pp-tab is-active" role="tab" id="pp-t0" aria-controls="pp-v0" aria-selected="true" data-tab="0"><strong>Asset class mix</strong><small>What the 20 turned out to be</small></button>
+        <button class="pp-tab" role="tab" id="pp-t1" aria-controls="pp-v1" aria-selected="false" data-tab="1"><strong>What they disclose</strong><small>Share of data cells reported</small></button>
+        <button class="pp-tab" role="tab" id="pp-t2" aria-controls="pp-v2" aria-selected="false" data-tab="2"><strong>Flagged for review</strong><small>Where the call was close</small></button>
+      </div>
+
+      <div class="pp-view go" role="tabpanel" id="pp-v0" aria-labelledby="pp-t0" data-view="0">
+        <div class="pp-split">
+          <div class="pp-list">
+            <p class="pp-hint">Pick a class to see how its offerings compare.</p>
+            <button type="button" class="pp-cls is-on" data-cls="all" data-n="20" data-acc="13" data-red="13" data-con="16" data-ret="11" aria-pressed="true"><span class="pp-lab">All 20 offerings</span><span class="pp-bar" style="--w:100%"><i></i></span><b>20</b></button>
+            <button type="button" class="pp-cls" data-cls="pe" data-n="8" data-acc="2" data-red="8" data-con="5" data-ret="2" aria-pressed="false"><span class="pp-lab">Private Equity</span><span class="pp-bar" style="--w:40%"><i></i></span><b>8</b></button>
+            <button type="button" class="pp-cls" data-cls="ra" data-n="6" data-acc="6" data-red="3" data-con="6" data-ret="5" aria-pressed="false"><span class="pp-lab">Private Real Assets</span><span class="pp-bar" style="--w:30%"><i></i></span><b>6</b></button>
+            <button type="button" class="pp-cls" data-cls="cr" data-n="4" data-acc="4" data-red="2" data-con="3" data-ret="4" aria-pressed="false"><span class="pp-lab">Private Credit</span><span class="pp-bar" style="--w:20%"><i></i></span><b>4</b></button>
+            <button type="button" class="pp-cls" data-cls="ot" data-n="2" data-acc="1" data-red="0" data-con="2" data-ret="0" aria-pressed="false"><span class="pp-lab">Others</span><span class="pp-bar" style="--w:10%"><i></i></span><b>2</b></button>
+          </div>
+          <div class="pp-detail" aria-live="polite">
+            <h3 data-d="title">All 20 offerings</h3>
+            <p class="pp-sub" data-d="sub">Across the full set</p>
+            <ul class="pp-meters">
+              <li><span>Accredited investors only</span><span class="pp-bar" data-m="acc" style="--w:65%"><i></i></span><b data-v="acc">65%</b><small data-c="acc">13 of 20</small></li>
+              <li><span>Cannot redeem early</span><span class="pp-bar" data-m="red" style="--w:65%"><i></i></span><b data-v="red">65%</b><small data-c="red">13 of 20</small></li>
+              <li><span>Sponsor conflicts of interest</span><span class="pp-bar" data-m="con" style="--w:80%"><i></i></span><b data-v="con">80%</b><small data-c="con">16 of 20</small></li>
+              <li><span>State a return</span><span class="pp-bar" data-m="ret" style="--w:55%"><i></i></span><b data-v="ret">55%</b><small data-c="ret">11 of 20</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-view" role="tabpanel" id="pp-v1" aria-labelledby="pp-t1" data-view="1" hidden>
+        <div class="pp-split">
+          <div class="pp-big">
+            <strong>69%</strong>
+            <span>of 880 data cells are stated in the PPMs (44 fields across 20 offerings)</span>
+            <div class="pp-chips">
+              <div><b>7</b><span>of 20 state a management fee</span></div>
+              <div><b>8</b><span>of 20 state a performance fee</span></div>
+              <div><b>11</b><span>of 20 state a lockup</span></div>
+            </div>
+            <p class="pp-fine">If a PPM is silent, we record "Not stated" as a finding. It is never filled with an estimate.</p>
+          </div>
+          <ul class="pp-bars" aria-label="Share of data reported by field group">
+            <li class="pp-row"><span class="pp-lab">Risk</span><span class="pp-bar" style="--w:100%"><i></i></span><b>100%</b></li>
+            <li class="pp-row"><span class="pp-lab">Entity and sponsor</span><span class="pp-bar" style="--w:97%"><i></i></span><b>97%</b></li>
+            <li class="pp-row"><span class="pp-lab">Document</span><span class="pp-bar" style="--w:96%"><i></i></span><b>96%</b></li>
+            <li class="pp-row"><span class="pp-lab">Strategy and assets</span><span class="pp-bar" style="--w:93%"><i></i></span><b>93%</b></li>
+            <li class="pp-row"><span class="pp-lab">Offering terms</span><span class="pp-bar" style="--w:81%"><i></i></span><b>81%</b></li>
+            <li class="pp-row"><span class="pp-lab">Regulatory and investors</span><span class="pp-bar" style="--w:72%"><i></i></span><b>72%</b></li>
+            <li class="pp-row"><span class="pp-lab">Liquidity and term</span><span class="pp-bar" style="--w:69%"><i></i></span><b>69%</b></li>
+            <li class="pp-row"><span class="pp-lab">Fees and leverage</span><span class="pp-bar" style="--w:53%"><i></i></span><b>53%</b></li>
+            <li class="pp-row"><span class="pp-lab">Returns</span><span class="pp-bar" style="--w:50%"><i></i></span><b>50%</b></li>
+            <li class="pp-row"><span class="pp-lab">Debt features</span><span class="pp-bar" style="--w:18%"><i></i></span><b>18%</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pp-view" role="tabpanel" id="pp-v2" aria-labelledby="pp-t2" data-view="2" hidden>
+        <div class="pp-split pp-review">
+          <div class="pp-tile pp-tile-main"><strong>13</strong><span>clear in one class</span><small>65% of the 20 offerings</small></div>
+          <div class="pp-tile"><strong>3</strong><span>second class considered</span><small>Mixed credit and real assets</small></div>
+          <div class="pp-tile"><strong>3</strong><span>real estate as collateral</span><small>Lenders, kept in Private Credit</small></div>
+          <div class="pp-tile"><strong>1</strong><span>thin evidence</span><small>The PPM states little</small></div>
+        </div>
+        <p class="pp-fine pp-foot">The classifier notes a runner-up class when it scores at least half of the top one. We flagged these for a human look instead of forcing a label.</p>
+      </div>
     </div>
   </section>
 
@@ -315,9 +416,9 @@
             <p class="jr-sub">Fidelity Labs · Applied Business Analytics Practicum</p>
           </div>
         </div>
-        <div class="jr-stats"><div><strong>20</strong><span>private placement memoranda read</span></div><div><strong>3</strong><span>fund types: credit, equity, real assets</span></div><div><strong>5</strong><span>person team</span></div></div>
-        <ul class="jr-points"><li>Extracted and engineered features from 20 private placement memoranda on SEC EDGAR to classify private funds into private credit, private equity, and real assets.</li><li>Presented the method and findings to Fidelity Labs as part of a five-person team.</li></ul>
-        <div class="jr-tags"><span>Python</span><span>SEC EDGAR</span><span>Feature engineering</span><span>Classification</span></div>
+        <div class="jr-stats"><div><strong>20</strong><span>private placement memoranda analyzed</span></div><div><strong>44</strong><span>fields extracted from each</span></div><div><strong>71</strong><span>scoring rules in the classifier</span></div></div>
+        <ul class="jr-points"><li>Designed a structured LLM prompt that extracts 44 fields from each private placement memorandum, then standardized and validated the output with scripts and manual review.</li><li>Built a Python classifier with 71 weighted keyword rules that sorted the 20 offerings into private equity, real assets, private credit and other, and flagged hybrids and weak calls for review.</li><li>Delivered an interactive Excel dashboard that compares offerings across classes and shows disclosure gaps, as part of a five-person team presenting to Fidelity Labs.</li></ul>
+        <div class="jr-tags"><span>Python</span><span>LLM prompting</span><span>SEC EDGAR</span><span>Excel dashboard</span></div>
         
       </div>
       <div class="jr-panel" role="tabpanel" id="jr-p1" aria-labelledby="jr-t1">

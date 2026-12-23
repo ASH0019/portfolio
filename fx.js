@@ -200,6 +200,48 @@ export function initPlaces() {
   }
 }
 
+// ---- Fidelity PPM findings ------------------------------------------------------------
+export function initPPM() {
+  const root = document.querySelector('[data-ppm]');
+  if (!root) return;
+  root.classList.add('js');
+  const tabs = Array.from(root.querySelectorAll('.pp-tab'));
+  const views = Array.from(root.querySelectorAll('.pp-view'));
+  function show(i) {
+    tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    views.forEach((v, k) => {
+      if (k === i) { v.hidden = false; void v.offsetWidth; requestAnimationFrame(() => v.classList.add('go')); }
+      else { v.hidden = true; v.classList.remove('go'); }
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      show(n); tabs[n].focus();
+    });
+  });
+  const btns = Array.from(root.querySelectorAll('.pp-cls'));
+  const d = (k) => root.querySelector('[data-d="' + k + '"]');
+  const pct = (a, n) => (n ? Math.round((a / n) * 100) : 0);
+  function pick(b) {
+    btns.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+    const n = Number(b.dataset.n);
+    d('title').textContent = b.querySelector('.pp-lab').textContent;
+    d('sub').textContent = b.dataset.cls === 'all' ? 'Across the full set' : n + ' offerings in this class';
+    ['acc', 'red', 'con', 'ret'].forEach((k) => {
+      const a = Number(b.dataset[k]), p = pct(a, n);
+      root.querySelector('[data-v="' + k + '"]').textContent = p + '%';
+      root.querySelector('[data-c="' + k + '"]').textContent = a + ' of ' + n;
+      root.querySelector('[data-m="' + k + '"]').style.setProperty('--w', p + '%');
+    });
+  }
+  btns.forEach((b) => b.addEventListener('click', () => pick(b)));
+  if (btns[0]) pick(btns[0]);
+}
+
 // ---- Prime Air hub map ------------------------------------------------------------
 export function initHubMap() {
   const root = document.querySelector('[data-hubmap]');
@@ -288,6 +330,7 @@ export function initPalette() {
     { label: 'About', hint: 'Section', run: jump('#about') },
     { label: 'Toolkit', hint: 'Section · Skills', run: jump('#skills') },
     { label: 'Work', hint: 'Section · Projects', run: jump('#projects') },
+    { label: 'Fidelity PPM findings', hint: 'Section · Interactive', run: jump('#ppm') },
     { label: 'Prime Air hub map', hint: 'Section · Interactive map', run: jump('#hubmap') },
     { label: 'Karachi to Amherst globe', hint: 'Section · 3D globe', run: jump('#places') },
     { label: 'Certifications', hint: 'Section', run: jump('#certifications') },
