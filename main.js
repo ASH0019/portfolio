@@ -1,6 +1,7 @@
 import './style.css';
 import './particles.js';
 import './chat.js';
+import { initPointerFx, countUpIn, initProjectStats, initRotator, initPlaces, initHubMap, initPalette, initCopy, initMagnetic, initStopLinks } from './fx.js';
 
 // ===== Scroll-reveal =====
 const revealEls = document.querySelectorAll('.reveal');
@@ -47,7 +48,7 @@ sections.forEach((sec) => navObserver.observe(sec));
   const count = root.querySelector('.jr-count');
   const prev = root.querySelector('[data-dir="-1"]');
   const next = root.querySelector('[data-dir="1"]');
-  let current = 0;
+  let current = 0, ready = false;
 
   const fitHeight = () => { holder.style.height = panels[current].offsetHeight + 'px'; };
 
@@ -68,6 +69,7 @@ sections.forEach((sec) => navObserver.observe(sec));
     prev.disabled = i === 0;
     next.disabled = i === panels.length - 1;
     fitHeight();
+    if (ready) countUpIn(panels[i]);
     const t = tabs[i];
     if (root.querySelector('.jr-rail').scrollWidth > root.querySelector('.jr-rail').clientWidth) {
       const rail = root.querySelector('.jr-rail');
@@ -100,43 +102,73 @@ sections.forEach((sec) => navObserver.observe(sec));
   panels.forEach((p) => { if ('ResizeObserver' in window) new ResizeObserver(() => { if (p === panels[current]) fitHeight(); }).observe(p); });
   window.addEventListener('resize', fitHeight);
   window.addEventListener('load', fitHeight);
+  window.addEventListener('journey:show', (e) => {
+    show(e.detail.index);
+    const sec = document.getElementById('journey');
+    if (sec) sec.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en], o) => { if (en.isIntersecting) { countUpIn(panels[current]); o.disconnect(); } }, { threshold: 0.35 }).observe(root);
+  }
+
   show(0);
+  ready = true;
 })();
+
+initPointerFx();
+initProjectStats();
+initRotator();
+initPlaces();
+initHubMap();
+initCopy();
+initMagnetic();
+initStopLinks();
+initPalette();
 
 // ===== Skill filter =====
 const filterTags = document.querySelectorAll('.tag[data-filter]');
 const projectCards = document.querySelectorAll('.proj-card');
+const filterNote = document.querySelector('[data-filter-note]');
+
+function clearFilter() {
+  filterTags.forEach((t) => t.classList.remove('active'));
+  projectCards.forEach((card) => card.classList.remove('filtered-out'));
+  if (filterNote) filterNote.hidden = true;
+}
 
 filterTags.forEach((tag) => {
   tag.addEventListener('click', () => {
     const isActive = tag.classList.contains('active');
+    if (isActive) { clearFilter(); return; }
     filterTags.forEach((t) => t.classList.remove('active'));
-
-    if (isActive) {
-      projectCards.forEach((card) => card.classList.remove('filtered-out'));
-      return;
-    }
-
     tag.classList.add('active');
-    const filter = tag.getAttribute('data-filter');
-    const filterWords = filter.split(' ');
-
+    const filterWords = tag.getAttribute('data-filter').split(' ');
     projectCards.forEach((card) => {
       const tools = (card.getAttribute('data-tools') || '').split(' ');
-      const matches = filterWords.some((w) => tools.includes(w));
-      card.classList.toggle('filtered-out', !matches);
+      card.classList.toggle('filtered-out', !filterWords.some((w) => tools.includes(w)));
     });
-
+    if (filterNote) {
+      filterNote.hidden = false;
+      filterNote.querySelector('[data-filter-name]').textContent = tag.textContent.replace(/\s*\(.*$/, '');
+    }
     document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
+const clearBtn = document.querySelector('[data-filter-clear]');
+if (clearBtn) clearBtn.addEventListener('click', clearFilter);
 
 // ===== Project card click =====
 projectCards.forEach((card) => {
   card.addEventListener('click', (e) => {
     if (e.target.classList.contains('proj-link')) return;
     const link = card.querySelector('.proj-link');
-    if (link) window.open(link.href, '_blank', 'noopener');
+    if (!link) return;
+    if (link.getAttribute('href').startsWith('#')) {
+      const t = document.querySelector(link.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    window.open(link.href, '_blank', 'noopener');
   });
 });
 

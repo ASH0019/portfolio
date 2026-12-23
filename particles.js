@@ -2,6 +2,7 @@
 function initParticles() {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.5;';
+  canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
@@ -27,8 +28,13 @@ function initParticles() {
     }));
   }
 
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastY = window.scrollY;
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    const dy = calm ? 0 : Math.max(-60, Math.min(60, window.scrollY - lastY));
+    lastY = window.scrollY;
     particles.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -36,8 +42,9 @@ function initParticles() {
       ctx.globalAlpha = p.alpha;
       ctx.fill();
       p.x += p.vx;
-      p.y += p.vy;
+      p.y += p.vy - dy * (0.1 + p.r * 0.12);
       if (p.y < -5) { p.y = H + 5; p.x = randomBetween(0, W); }
+      if (p.y > H + 5) { p.y = -5; p.x = randomBetween(0, W); }
       if (p.x < -5) p.x = W + 5;
       if (p.x > W + 5) p.x = -5;
     });

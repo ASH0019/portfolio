@@ -14,8 +14,8 @@ function createChatWidget() {
       bottom: 28px;
       right: 28px;
       z-index: 999;
-      background: linear-gradient(135deg, #C07F22, #E8A84A);
-      color: #10131A;
+      background: linear-gradient(135deg, #FFB020, #FFC95C);
+      color: #0B0B0D;
       border: none;
       border-radius: 999px;
       padding: 14px 22px;
@@ -25,17 +25,17 @@ function createChatWidget() {
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(192,127,34,0.45);
+      box-shadow: 0 8px 24px rgba(255,176,32,0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       font-family: inherit;
     }
     #ai-chat-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(192,127,34,0.55);
+      box-shadow: 0 12px 32px rgba(255,176,32,0.55);
     }
     #ai-chat-btn .btn-dot {
       width: 8px; height: 8px;
-      background: #10131A;
+      background: #0B0B0D;
       border-radius: 50%;
       animation: pulse-dot 1.8s ease-in-out infinite;
     }
@@ -50,8 +50,8 @@ function createChatWidget() {
       z-index: 998;
       width: 360px;
       max-height: 520px;
-      background: #10131A;
-      border: 1px solid rgba(192,127,34,0.3);
+      background: #0B0B0D;
+      border: 1px solid rgba(255,176,32,0.3);
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -69,7 +69,7 @@ function createChatWidget() {
       pointer-events: all;
     }
     .chat-header {
-      background: linear-gradient(135deg, rgba(192,127,34,0.15), rgba(44,74,124,0.2));
+      background: linear-gradient(135deg, rgba(255,176,32,0.15), rgba(255,255,255,0.04));
       padding: 16px 18px;
       border-bottom: 1px solid rgba(255,255,255,0.07);
       display: flex;
@@ -79,14 +79,14 @@ function createChatWidget() {
     .chat-avatar {
       width: 36px; height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #C07F22, #2C4A7C);
+      background: linear-gradient(135deg, #FFB020, #8F9BB3);
       display: flex; align-items: center; justify-content: center;
       font-size: 16px; font-weight: 800; color: #fff;
       flex-shrink: 0;
     }
     .chat-header-text { flex: 1; }
     .chat-header-name { color: #fff; font-size: 0.9rem; font-weight: 700; }
-    .chat-header-sub { color: #C07F22; font-size: 0.74rem; margin-top: 1px; }
+    .chat-header-sub { color: #FFB020; font-size: 0.74rem; margin-top: 1px; }
     .chat-close {
       background: none; border: none; color: #6B7280;
       font-size: 1.2rem; cursor: pointer; padding: 4px;
@@ -117,8 +117,8 @@ function createChatWidget() {
       border-bottom-left-radius: 4px;
     }
     .chat-msg.user {
-      background: linear-gradient(135deg, #C07F22, #E8A84A);
-      color: #10131A;
+      background: linear-gradient(135deg, #FFB020, #FFC95C);
+      color: #0B0B0D;
       align-self: flex-end;
       border-bottom-right-radius: 4px;
       font-weight: 500;
@@ -145,9 +145,9 @@ function createChatWidget() {
       gap: 7px;
     }
     .chat-suggested button {
-      background: rgba(192,127,34,0.12);
-      border: 1px solid rgba(192,127,34,0.3);
-      color: #C07F22;
+      background: rgba(255,176,32,0.12);
+      border: 1px solid rgba(255,176,32,0.3);
+      color: #FFB020;
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 0.78rem;
@@ -157,8 +157,8 @@ function createChatWidget() {
       transition: background 0.15s, border-color 0.15s;
     }
     .chat-suggested button:hover {
-      background: rgba(192,127,34,0.22);
-      border-color: #C07F22;
+      background: rgba(255,176,32,0.22);
+      border-color: #FFB020;
     }
     .chat-input-row {
       padding: 12px 16px;
@@ -179,9 +179,9 @@ function createChatWidget() {
       transition: border-color 0.15s;
     }
     .chat-input-row input::placeholder { color: #6B7280; }
-    .chat-input-row input:focus { border-color: rgba(192,127,34,0.5); }
+    .chat-input-row input:focus { border-color: rgba(255,176,32,0.5); }
     .chat-send {
-      background: linear-gradient(135deg, #C07F22, #E8A84A);
+      background: linear-gradient(135deg, #FFB020, #FFC95C);
       border: none;
       border-radius: 50%;
       width: 36px; height: 36px;
@@ -191,7 +191,7 @@ function createChatWidget() {
       transition: transform 0.15s;
     }
     .chat-send:hover { transform: scale(1.08); }
-    .chat-send svg { color: #10131A; }
+    .chat-send svg { color: #0B0B0D; }
     @media (max-width: 640px) {
       #ai-chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 80px; }
       #ai-chat-btn { right: 16px; bottom: 20px; }
@@ -200,6 +200,7 @@ function createChatWidget() {
   document.head.appendChild(style);
 
   document.body.insertAdjacentHTML('beforeend', `
+    <aside id="ai-chat-root" aria-label="Chat with Ashar's AI">
     <button id="ai-chat-btn">
       <span class="btn-dot"></span>
       Ask Ashar's AI
@@ -211,7 +212,7 @@ function createChatWidget() {
           <div class="chat-header-name">Ashar's AI</div>
           <div class="chat-header-sub">Ask me anything about Ashar</div>
         </div>
-        <button class="chat-close" id="chat-close-btn">✕</button>
+        <button class="chat-close" id="chat-close-btn" aria-label="Close chat">✕</button>
       </div>
       <div class="chat-messages" id="chat-messages">
         <div class="chat-msg bot">Hey! I'm Ashar's AI assistant. I know everything about his experience, projects, and skills. What would you like to know?</div>
@@ -220,12 +221,13 @@ function createChatWidget() {
         ${SUGGESTED.map(q => `<button class="suggest-btn">${q}</button>`).join('')}
       </div>
       <div class="chat-input-row">
-        <input type="text" id="chat-input" placeholder="Ask anything about Ashar..." />
-        <button class="chat-send" id="chat-send-btn">
+        <input type="text" id="chat-input" placeholder="Ask anything about Ashar..." aria-label="Your question" />
+        <button class="chat-send" id="chat-send-btn" aria-label="Send message">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
         </button>
       </div>
     </div>
+    </aside>
   `);
 
   const btn = document.getElementById('ai-chat-btn');
