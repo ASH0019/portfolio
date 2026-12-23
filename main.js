@@ -19,7 +19,7 @@ setTimeout(() => {
 }, 2000);
 
 // ===== Nav active-section highlight =====
-const navLinks = document.querySelectorAll('nav a');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
 const sections = Array.from(navLinks)
   .map((link) => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);
