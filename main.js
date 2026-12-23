@@ -37,16 +37,71 @@ const navObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
 sections.forEach((sec) => navObserver.observe(sec));
 
-// ===== Experience accordion =====
-document.querySelectorAll('#experience .exp-row').forEach((row) => {
-  row.addEventListener('click', () => {
-    const isOpen = row.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('#experience .exp-row[aria-expanded="true"]').forEach((other) => {
-      if (other !== row) other.setAttribute('aria-expanded', 'false');
+// ===== Journey slideshow =====
+(() => {
+  const root = document.querySelector('[data-journey]');
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll('.jr-tab'));
+  const panels = Array.from(root.querySelectorAll('.jr-panel'));
+  const holder = root.querySelector('.jr-panels');
+  const count = root.querySelector('.jr-count');
+  const prev = root.querySelector('[data-dir="-1"]');
+  const next = root.querySelector('[data-dir="1"]');
+  let current = 0;
+
+  const fitHeight = () => { holder.style.height = panels[current].offsetHeight + 'px'; };
+
+  function show(i, focusTab) {
+    i = Math.max(0, Math.min(panels.length - 1, i));
+    current = i;
+    tabs.forEach((t, n) => {
+      const on = n === i;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
     });
-    row.setAttribute('aria-expanded', String(!isOpen));
+    panels.forEach((p, n) => {
+      p.classList.toggle('is-active', n === i);
+      p.classList.toggle('is-before', n < i);
+    });
+    count.textContent = (i + 1) + ' / ' + panels.length;
+    prev.disabled = i === 0;
+    next.disabled = i === panels.length - 1;
+    fitHeight();
+    const t = tabs[i];
+    if (root.querySelector('.jr-rail').scrollWidth > root.querySelector('.jr-rail').clientWidth) {
+      const rail = root.querySelector('.jr-rail');
+      rail.scrollTo({ left: t.offsetLeft - 12, behavior: 'smooth' });
+    }
+    if (focusTab) t.focus();
+  }
+
+  tabs.forEach((t, n) => t.addEventListener('click', () => show(n)));
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+
+  root.addEventListener('keydown', (e) => {
+    if (e.target.closest('a')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(current + 1, e.target.classList.contains('jr-tab')); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(current - 1, e.target.classList.contains('jr-tab')); }
   });
-});
+
+  // swipe on touch screens
+  let x0 = null, y0 = null;
+  root.querySelector('.jr-stage').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  root.querySelector('.jr-stage').addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = y0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  if ('ResizeObserver' in window) new ResizeObserver(fitHeight).observe(panels[0].parentElement);
+  panels.forEach((p) => { if ('ResizeObserver' in window) new ResizeObserver(() => { if (p === panels[current]) fitHeight(); }).observe(p); });
+  window.addEventListener('resize', fitHeight);
+  window.addEventListener('load', fitHeight);
+  show(0);
+})();
 
 // ===== Skill filter =====
 const filterTags = document.querySelectorAll('.tag[data-filter]');

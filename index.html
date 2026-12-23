@@ -19,12 +19,11 @@
   <nav>
     <a href="#hero" class="nav-logo">Ashar Shamim</a>
     <div class="nav-links">
+      <a href="#journey">Journey</a>
       <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Work</a>
       <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
       <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
       <a href="https://www.linkedin.com/in/asharshamim019/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -59,29 +58,166 @@
 
   <main>
 
-  <section id="featured" class="reveal">
-    <h2>Featured</h2>
-    <article class="feat-card">
-      <div class="feat-logo">
-        <img src="/images/fidelity-logo.png" alt="Fidelity Labs" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="feat-logo-fallback">Fidelity Labs</span>
+  <section id="journey" class="reveal">
+    <h2>My Journey</h2>
+    <p class="section-intro">Pick a stop to see what I did there. Use the arrows or your keyboard to move through.</p>
+    <div class="jr" data-journey>
+      <div class="jr-rail" role="tablist" aria-label="Journey stops">
+      <button class="jr-tab is-active jr-feat" type="button" role="tab" id="jr-t0" aria-controls="jr-p0" aria-selected="true" tabindex="0" data-type="client">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>Fidelity Labs</strong><em>Private fund classification</em><small>Sep to Dec 2026</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t1" aria-controls="jr-p1" aria-selected="false" tabindex="-1" data-type="edu">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>UMass Amherst</strong><em>MS in Business Analytics</em><small>Jan 2026 to May 2027</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t2" aria-controls="jr-p2" aria-selected="false" tabindex="-1" data-type="work">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>Hotel UMass</strong><em>Front Desk Associate</em><small>May 2026 to Present</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t3" aria-controls="jr-p3" aria-selected="false" tabindex="-1" data-type="work">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>Amazon Fulfillment Center</strong><em>Extern</em><small>Jun to Aug 2026</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t4" aria-controls="jr-p4" aria-selected="false" tabindex="-1" data-type="work">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>Aga Khan University</strong><em>Grant Administrator</em><small>Aug 2024 to Jan 2026</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t5" aria-controls="jr-p5" aria-selected="false" tabindex="-1" data-type="edu">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>IBA Karachi</strong><em>Bachelor of Business Administration</em><small>Graduated Jun 2024</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t6" aria-controls="jr-p6" aria-selected="false" tabindex="-1" data-type="work">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>Chevron Lubricants Pakistan</strong><em>Commercial Sales Intern</em><small>Jul to Aug 2023</small></span>
+      </button>
+      <button class="jr-tab" type="button" role="tab" id="jr-t7" aria-controls="jr-p7" aria-selected="false" tabindex="-1" data-type="work">
+        <span class="jr-dot"></span>
+        <span class="jr-tab-text"><strong>DuPont Pakistan</strong><em>Product Development Intern</em><small>Jun to Jul 2022</small></span>
+      </button>
       </div>
-      <div class="feat-body">
-        <p class="feat-eyebrow">Client project · Sep to Dec 2026</p>
-        <h3>Private Fund Classification</h3>
-        <p class="feat-sub">Fidelity Labs · Applied Business Analytics Practicum</p>
-        <ul class="feat-points">
-          <li>Extracted and engineered features from 20 private placement memoranda on SEC EDGAR to classify private funds into private credit, private equity, and real assets.</li>
-          <li>Presented the method and findings to Fidelity Labs as part of a five-person team.</li>
-        </ul>
-        <div class="feat-tags">
-          <span>Python</span>
-          <span>SEC EDGAR</span>
-          <span>Feature engineering</span>
-          <span>Classification</span>
+      <div class="jr-stage">
+        <div class="jr-panels">
+      <article class="jr-panel is-active jr-feat" role="tabpanel" id="jr-p0" aria-labelledby="jr-t0">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/fidelity-logo.png" alt="Fidelity Labs" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">Fidelity Labs</span></div>
+          <div>
+            <p class="jr-eyebrow">Client project · Sep to Dec 2026</p>
+            <h3>Private Fund Classification</h3>
+            <p class="jr-sub">Fidelity Labs · Applied Business Analytics Practicum</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>20</strong><span>private placement memoranda read</span></div><div><strong>3</strong><span>fund types: credit, equity, real assets</span></div><div><strong>5</strong><span>person team</span></div></div>
+        <ul class="jr-points"><li>Extracted and engineered features from 20 private placement memoranda on SEC EDGAR to classify private funds into private credit, private equity, and real assets.</li><li>Presented the method and findings to Fidelity Labs as part of a five-person team.</li></ul>
+        <div class="jr-tags"><span>Python</span><span>SEC EDGAR</span><span>Feature engineering</span><span>Classification</span></div>
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p1" aria-labelledby="jr-t1">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/umass-logo.png" alt="UMass Amherst" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">UMass Amherst</span></div>
+          <div>
+            <p class="jr-eyebrow">Education · Jan 2026 to May 2027</p>
+            <h3>MS in Business Analytics</h3>
+            <p class="jr-sub">Isenberg School of Management, UMass Amherst</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>4.0</strong><span>GPA</span></div></div>
+        <ul class="jr-points"><li>Coursework projects include an Amazon Prime Air drone hub model, a GenAI hotel pricing tool, and the Fidelity Labs practicum.</li></ul>
+        <p class="jr-tags-label">Key courses</p><div class="jr-tags"><span>Python for Business</span><span>Spreadsheet Modeling &amp; Data Management</span><span>Database Management &amp; Analytics</span></div>
+        <a class="jr-link" href="#projects">See the projects <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p2" aria-labelledby="jr-t2">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/hotelumass-logo-transparent.png" alt="Hotel UMass" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">Hotel UMass</span></div>
+          <div>
+            <p class="jr-eyebrow">Work · May 2026 to Present</p>
+            <h3>Front Desk Associate</h3>
+            <p class="jr-sub">Hotel UMass</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>50+</strong><span>daily guests in peak conference periods</span></div></div>
+        <ul class="jr-points"><li>Coordinate across housekeeping, events and operations in real time, handling service requests for 50+ daily guests during high-occupancy conference periods.</li><li>Run the nightly financial audit, reconciling all transactions and authorizing charges so every account is accurate at end of day.</li></ul>
+        
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p3" aria-labelledby="jr-t3">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/amazon-logo.png" alt="Amazon" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">Amazon</span></div>
+          <div>
+            <p class="jr-eyebrow">Work · Jun to Aug 2026</p>
+            <h3>Extern</h3>
+            <p class="jr-sub">Amazon Fulfillment Center · Extern Program · Remote</p>
+          </div>
+        </div>
+        
+        <ul class="jr-points"><li>Analyzed unstructured employee feedback with qualitative analysis and thematic coding to find attrition risks, productivity blockers and operational pain points across Amazon Fulfillment Centers.</li><li>Built segmented cohort profiles to surface role-specific challenges and recommend targeted interventions for frontline workers.</li><li>Wrote briefing notes and strategy decks that turned frontline insights into recommendations for operational decisions.</li></ul>
+        
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p4" aria-labelledby="jr-t4">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/aku-logo.png" alt="Aga Khan University" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">Aga Khan University</span></div>
+          <div>
+            <p class="jr-eyebrow">Work · Aug 2024 to Jan 2026</p>
+            <h3>Grant Administrator</h3>
+            <p class="jr-sub">Aga Khan University, Karachi</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>$1.5M</strong><span>annual CHAMPS project</span></div><div><strong>4</strong><span>awarded projects</span></div><div><strong>50+</strong><span>active projects analyzed</span></div></div>
+        <ul class="jr-points"><li>Administered high-value grants, including the annual $1.5M CHAMPS project. Oversaw KPIs, burn rates and staffing.</li><li>Supported 10+ grant applications by drafting budgets, managing documentation and coordinating the full pre-award process.</li><li>Secured four awarded projects and served as AKU&#x27;s liaison on administrative and partner-facing matters.</li><li>Analyzed department-level data across 50+ active projects for reports to internal leadership and global agencies, supporting decisions and keeping research activities accountable.</li></ul>
+        
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p5" aria-labelledby="jr-t5">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/iba-logo.png" alt="IBA Karachi" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">IBA Karachi</span></div>
+          <div>
+            <p class="jr-eyebrow">Education · Graduated Jun 2024</p>
+            <h3>Bachelor of Business Administration</h3>
+            <p class="jr-sub">Institute of Business Administration (IBA), Karachi</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>3.25</strong><span>CGPA</span></div></div>
+        
+        <p class="jr-tags-label">Key courses</p><div class="jr-tags"><span>Business Intelligence</span><span>Analytical Approach to Marketing Decisions</span><span>Business Analytics</span><span>Data Manipulation and Visualization</span><span>Digital Marketing</span><span>Business Research Methods</span><span>Statistical Inference</span><span>Calculus</span></div>
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p6" aria-labelledby="jr-t6">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/chevron-logo.png" alt="Chevron" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">Chevron</span></div>
+          <div>
+            <p class="jr-eyebrow">Work · Jul to Aug 2023</p>
+            <h3>Commercial Sales Intern</h3>
+            <p class="jr-sub">Chevron Lubricants Pakistan</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>3</strong><span>lubricant products analyzed</span></div><div><strong>18</strong><span>promotions proposed</span></div><div><strong>20+</strong><span>on-site surveys</span></div></div>
+        <ul class="jr-points"><li>Analyzed nationwide sales data for three lubricant products in Excel, finding peak sales months and key regional trends.</li><li>Proposed 18 targeted promotions backed by financial projections and past data, aimed at lifting sales by 10%.</li><li>Ran 20+ on-site surveys on engine oil preferences to improve customer satisfaction.</li></ul>
+        
+        
+      </article>
+      <article class="jr-panel" role="tabpanel" id="jr-p7" aria-labelledby="jr-t7">
+        <div class="jr-head">
+          <div class="jr-logo"><img src="/images/dupont-logo.png" alt="DuPont" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="jr-logo-fb">DuPont</span></div>
+          <div>
+            <p class="jr-eyebrow">Work · Jun to Jul 2022</p>
+            <h3>Product Development Intern</h3>
+            <p class="jr-sub">DuPont Pakistan</p>
+          </div>
+        </div>
+        <div class="jr-stats"><div><strong>$10,000</strong><span>CSR project secured</span></div></div>
+        <ul class="jr-points"><li>Uncovered counterfeit Hazmat suits through mystery shopping, flagging a supply integrity risk that informed sourcing strategy.</li><li>Secured a $10,000 CSR project by evaluating NGOs and leading a proposal to support hearing-impaired students in Karachi.</li><li>Researched a semiconductor business opportunity for potential entry into Pakistan.</li></ul>
+        
+        
+      </article>
+        </div>
+        <div class="jr-controls">
+          <button class="jr-nav" type="button" data-dir="-1" aria-label="Previous stop">←</button>
+          <span class="jr-count" aria-live="polite">1 / 8</span>
+          <button class="jr-nav" type="button" data-dir="1" aria-label="Next stop">→</button>
         </div>
       </div>
-    </article>
+    </div>
   </section>
 
   <section id="about" class="reveal framed">
@@ -95,123 +231,6 @@
     <p>
       I'm looking for roles in analytics, operations, or AI automation. I'm OPT/CPT eligible. If that sounds like a fit, reach out.
     </p>
-  </section>
-
-  <section id="education" class="reveal framed">
-    <div class="framed-photo">
-      <img src="/images/iba-campus.jpg" alt="">
-    </div>
-    <h2>Education</h2>
-    <div class="exp-row">
-      <div class="exp-row-main">
-        <div>
-          <h4>MS in Business Analytics</h4>
-          <p>UMass Amherst, Isenberg School of Management &nbsp;·&nbsp; GPA: 4.0/4.0</p>
-          <p class="edu-courses">Key courses: Python for Business, Spreadsheet Modeling &amp; Data Management, Database Management &amp; Analytics</p>
-        </div>
-        <span>Jan 2026 – May 2027</span>
-      </div>
-    </div>
-    <div class="exp-row">
-      <div class="exp-row-main">
-        <div>
-          <h4>Bachelor of Business Administration</h4>
-          <p>Institute of Business Administration (IBA), Karachi &nbsp;·&nbsp; CGPA: 3.25</p>
-          <p class="edu-courses">Key courses: Business Intelligence, Analytical Approach to Marketing Decisions, Business Analytics, Data Manipulation and Visualization, Digital Marketing, Business Research Methods, Statistical Inference, Calculus</p>
-        </div>
-        <span>Jun 2024</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="reveal">
-    <h2>Experience</h2>
-    <p class="section-intro">Click a role to read more.</p>
-
-    <button class="exp-row" type="button" aria-expanded="false">
-      <div class="exp-row-main">
-        <div>
-          <h4>Front Desk Associate</h4>
-          <p>Hotel UMass</p>
-        </div>
-        <span>May 2026 – Present</span>
-      </div>
-      <div class="exp-detail">
-        <ul>
-          <li>Coordinate across housekeeping, events and operations in real time, handling service requests for 50+ daily guests during high-occupancy conference periods.</li>
-          <li>Run the nightly financial audit, reconciling all transactions and authorizing charges so every account is accurate at end of day.</li>
-        </ul>
-      </div>
-    </button>
-
-    <button class="exp-row" type="button" aria-expanded="false">
-      <div class="exp-row-main">
-        <div>
-          <h4>Extern, Amazon Fulfillment Center</h4>
-          <p>Extern Program · Remote</p>
-        </div>
-        <span>Jun 2026 – Aug 2026</span>
-      </div>
-      <div class="exp-detail">
-        <ul>
-          <li>Analyzed unstructured employee feedback with qualitative analysis and thematic coding to find attrition risks, productivity blockers and operational pain points across Amazon Fulfillment Centers.</li>
-          <li>Built segmented cohort profiles to surface role-specific challenges and recommend targeted interventions for frontline workers.</li>
-          <li>Wrote briefing notes and strategy decks that turned frontline insights into recommendations for operational decisions.</li>
-        </ul>
-      </div>
-    </button>
-
-    <button class="exp-row" type="button" aria-expanded="false">
-      <div class="exp-row-main">
-        <div>
-          <h4>Grant Administrator</h4>
-          <p>Aga Khan University</p>
-        </div>
-        <span>Aug 2024 – Jan 2026</span>
-      </div>
-      <div class="exp-detail">
-        <ul>
-          <li>Administered high-value grants, including the annual $1.5M CHAMPS project. Oversaw KPIs, burn rates and staffing.</li>
-          <li>Supported 10+ grant applications by drafting budgets, managing documentation and coordinating the full pre-award process.</li>
-          <li>Secured four awarded projects and served as AKU's liaison on administrative and partner-facing matters.</li>
-          <li>Analyzed department-level data across 50+ active projects for reports to internal leadership and global agencies, supporting decisions and keeping research activities accountable.</li>
-        </ul>
-      </div>
-    </button>
-
-    <button class="exp-row" type="button" aria-expanded="false">
-      <div class="exp-row-main">
-        <div>
-          <h4>Commercial Sales Intern</h4>
-          <p>Chevron Lubricants Pakistan</p>
-        </div>
-        <span>Jul 2023 – Aug 2023</span>
-      </div>
-      <div class="exp-detail">
-        <ul>
-          <li>Analyzed nationwide sales data for three lubricant products in Excel, finding peak sales months and key regional trends.</li>
-          <li>Proposed 18 targeted promotions backed by financial projections and past data, aimed at lifting sales by 10%.</li>
-          <li>Ran 20+ on-site surveys on engine oil preferences to improve customer satisfaction.</li>
-        </ul>
-      </div>
-    </button>
-
-    <button class="exp-row" type="button" aria-expanded="false">
-      <div class="exp-row-main">
-        <div>
-          <h4>Product Development Intern</h4>
-          <p>DuPont Pakistan</p>
-        </div>
-        <span>Jun 2022 – Jul 2022</span>
-      </div>
-      <div class="exp-detail">
-        <ul>
-          <li>Uncovered counterfeit Hazmat suits through mystery shopping, flagging a supply integrity risk that informed sourcing strategy.</li>
-          <li>Secured a $10,000 CSR project by evaluating NGOs and leading a proposal to support hearing-impaired students in Karachi.</li>
-          <li>Researched a semiconductor business opportunity for potential entry into Pakistan.</li>
-        </ul>
-      </div>
-    </button>
   </section>
 
   <section id="skills" class="reveal">
